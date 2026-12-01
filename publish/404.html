@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#7C1220">
+<meta name="robots" content="noindex">
+<title>Page not found — Golden City</title>
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+:root{
+  --paper:#FCF8F1; --ink:#1A1210; --ink-2:#4B3B33; --ink-3:#7A675B;
+  --lacquer-deep:#7C1220; --gold:#9A6E14; --gold-bright:#C99A2E; --line:rgba(26,18,16,.12);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --paper:#120C0B; --ink:#F6ECE0; --ink-2:#CDBAAA; --ink-3:#9B8878;
+         --lacquer-deep:#8E1522; --gold:#D8AC4B; --gold-bright:#EBC569; --line:rgba(246,236,224,.16); }
+}
+*{box-sizing:border-box}
+body{
+  margin:0; min-height:100vh; background:var(--paper); color:var(--ink);
+  font-family:"Public Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  display:grid; place-items:center; padding:2rem 1.25rem; line-height:1.6;
+}
+.wrap{max-width:34rem;width:100%}
+.brand{display:inline-flex;align-items:center;gap:.7rem;text-decoration:none;color:inherit;margin-bottom:2.5rem}
+.mark{
+  width:2.3rem;height:2.3rem;display:grid;place-items:center;border-radius:.5rem;
+  background:linear-gradient(160deg,var(--lacquer-deep),#5C0C16);color:var(--gold-bright);
+  font-size:.95rem;box-shadow:inset 0 0 0 1px rgba(233,200,116,.35);
+}
+.bname{display:block;font-weight:700;font-size:1.1rem;letter-spacing:-.02em;line-height:1.15}
+.bsub{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.66rem;letter-spacing:.16em;color:var(--ink-3);text-transform:uppercase}
+.code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.75rem;letter-spacing:.18em;color:var(--gold);text-transform:uppercase;margin:0 0 .6rem}
+h1{font-size:clamp(1.9rem,6vw,2.7rem);line-height:1.1;letter-spacing:-.025em;margin:0 0 .9rem;font-weight:800}
+p{color:var(--ink-2);margin:0 0 1.6rem}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem}
+a.btn{
+  display:inline-block;padding:.72rem 1.25rem;border-radius:999px;text-decoration:none;
+  font-weight:600;font-size:.94rem;border:1px solid transparent;
+}
+a.pri{background:linear-gradient(160deg,var(--gold-bright),var(--gold));color:#2A1A05}
+a.sec{border-color:var(--line);color:var(--ink)}
+.tel{margin-top:2.2rem;padding-top:1.4rem;border-top:1px solid var(--line);font-size:.9rem;color:var(--ink-3)}
+.tel a{color:var(--ink);font-weight:600;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="brand" href="/">
+    <span class="mark" aria-hidden="true">金</span>
+    <span><span class="bname">Golden City</span><span class="bsub">Trench · Telford</span></span>
+  </a>
+  <p class="code">Error 404</p>
+  <h1>That page isn’t on the menu</h1>
+  <p>The link may be out of date. You’ll find our full menu, opening hours and how to find us on the main site.</p>
+  <div class="btns">
+    <a class="btn pri" href="/#/menu">See the menu</a>
+    <a class="btn sec" href="/">Back to home</a>
+    <a class="btn sec" href="/#/allergy">Allergy information</a>
+  </div>
+  <p class="tel">To order, ring <a href="tel:+441952618615">01952 618 615</a>. Collection only, open from 5pm, closed Tuesdays.</p>
+</div>
+<script>
+/* Tidy up hash-less links people may type or share, e.g. /menu -> /#/menu */
+(function () {
+  var map = { "/menu": "/#/menu", "/find-us": "/#/find-us", "/findus": "/#/find-us",
+              "/contact": "/#/find-us", "/faq": "/#/faq", "/questions": "/#/faq", "/hours": "/#/find-us",
+              "/allergy": "/#/allergy", "/allergens": "/#/allergy",
+              "/privacy": "/#/privacy", "/legal": "/#/privacy", "/cookies": "/#/privacy",
+              "/home": "/", "/index": "/" };
+  var p = location.pathname.replace(/\/+$/, "").toLowerCase();
+  if (map[p]) location.replace(map[p]);
+})();
+</script>
+</body>
+</html>
